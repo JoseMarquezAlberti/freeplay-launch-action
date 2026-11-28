@@ -1,0 +1,46 @@
+name: Freeplay Launch check
+description: Check your browser game build against CrazyGames, Poki and Playgama on every push or pull request, with the fixes in plain words.
+author: Freeplay
+branding:
+  icon: check-circle
+  color: purple
+inputs:
+  build-path:
+    description: The built game folder that holds index.html (for example dist), or a .zip / .tar.gz of it. Up to 60 MB.
+    required: true
+  token:
+    description: Your Freeplay Launch token (freeplays.site/me/launch). Pass it from a secret, for example secrets.FREEPLAY_TOKEN.
+    required: true
+  game:
+    description: The game's name (defaults to the folder or repository name).
+    required: false
+  mode:
+    description: auto (a paid report or recheck for this game if there is one, else a free check), free, or paid.
+    required: false
+    default: auto
+  fail-on:
+    description: never (default) or fix-first (fail the job when a portal open to everyone says Fix first).
+    required: false
+    default: never
+  wait-minutes:
+    description: How long to wait for the result.
+    required: false
+    default: '20'
+  comment:
+    description: Post (and keep updating) one comment with the result on the pull request.
+    required: false
+    default: 'true'
+  github-token:
+    description: Used only to write the pull request comment.
+    required: false
+    default: ${{ github.token }}
+outputs:
+  result:
+    description: ready, fix-first, waiting, needs-person, refused or error
+  report-id:
+    description: The report id
+  report-url:
+    description: The report link
+runs:
+  using: node24
+  main: dist/index.cjs
