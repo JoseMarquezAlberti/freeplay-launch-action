@@ -1,5 +1,5 @@
 name: Freeplay Launch check
-description: Check your browser game build against CrazyGames, Poki and Playgama on every push or pull request, with the fixes in plain words.
+description: Check your browser game against CrazyGames, Poki and Playgama rules on every push, with fixes in plain words.
 author: Freeplay
 branding:
   icon: check-circle
